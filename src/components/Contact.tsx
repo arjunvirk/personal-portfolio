@@ -13,7 +13,6 @@ export default function Contact() {
   const x2 = useTransform(scrollYProgress, [0, 1], ["20%", "0%"]);
 
   const socials = [
-    site.email && { label: "Email", href: `mailto:${site.email}` },
     site.github && { label: "GitHub", href: site.github },
     site.linkedin && { label: "LinkedIn", href: site.linkedin },
     ...projects.map((p) => ({ label: p.domain, href: p.url })),
@@ -61,7 +60,36 @@ export default function Contact() {
           </div>
         </div>
 
-        <ul className="mt-12 flex flex-wrap gap-3">
+        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+          {[
+            { k: "Name", v: site.name },
+            site.email && { k: "Email", v: site.email, href: `mailto:${site.email}` },
+            site.phone && { k: "Mobile", v: site.phone, href: site.phoneHref },
+          ]
+            .filter(Boolean)
+            .map((item) => {
+              const c = item as { k: string; v: string; href?: string };
+              const inner = (
+                <>
+                  <span className="font-mono text-[11px] tracking-[0.2em] text-mute uppercase">{c.k}</span>
+                  <span className="mt-3 block font-display text-[clamp(1.25rem,1.9vw,2.4rem)] font-semibold tracking-[-0.02em] break-all transition-colors duration-300 group-hover:text-gold">
+                    {c.v}
+                  </span>
+                </>
+              );
+              return c.href ? (
+                <a key={c.k} href={c.href} className="group block bg-ink p-6 transition-colors duration-500 hover:bg-ink-3 lg:p-8">
+                  {inner}
+                </a>
+              ) : (
+                <div key={c.k} className="group bg-ink p-6 lg:p-8">
+                  {inner}
+                </div>
+              );
+            })}
+        </div>
+
+        <ul className="mt-8 flex flex-wrap gap-3">
           {socials.map((s) => (
             <li key={s.label}>
               <a

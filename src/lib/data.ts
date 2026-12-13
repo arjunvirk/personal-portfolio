@@ -8,7 +8,9 @@ export const site = {
   location: "India",
   timeZone: "Asia/Kolkata",
   // Fill these in to show them in the contact section. Empty values are hidden.
-  email: "",
+  email: "asv0773@gmail.com",
+  phone: "+91 88265 91561",
+  phoneHref: "tel:+918826591561",
   github: "",
   linkedin: "",
 };
