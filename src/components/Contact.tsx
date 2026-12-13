@@ -8,9 +8,12 @@ import { scrollToId } from "./SmoothScroll";
 
 export default function Contact() {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const x = useTransform(scrollYProgress, [0, 1], ["-25%", "0%"]);
-  const x2 = useTransform(scrollYProgress, [0, 1], ["20%", "0%"]);
+  const headline = useRef<HTMLHeadingElement>(null);
+  // The slide-in finishes once the headline is in the upper half of the screen,
+  // so it always rests fully on screen, however tall the footer is.
+  const { scrollYProgress } = useScroll({ target: headline, offset: ["start end", "start 45%"] });
+  const x = useTransform(scrollYProgress, [0, 1], ["-18%", "0%"], { clamp: true });
+  const x2 = useTransform(scrollYProgress, [0, 1], ["14%", "0%"], { clamp: true });
 
   const socials = [
     site.github && { label: "GitHub", href: site.github },
@@ -31,11 +34,11 @@ export default function Contact() {
           <span>Contact</span>
         </div>
 
-        <h2 className="mt-10 font-display text-[clamp(3.5rem,12.5vw,17rem)] leading-[0.85] font-extrabold tracking-[-0.06em]">
-          <motion.span style={{ x }} className="block whitespace-nowrap">
+        <h2 ref={headline} className="mt-10 font-display text-[clamp(3.5rem,12.5vw,17rem)] leading-[0.85] font-extrabold tracking-[-0.06em]">
+          <motion.span style={{ x }} className="block sm:whitespace-nowrap">
             Let&apos;s build
           </motion.span>
-          <motion.span style={{ x: x2 }} className="block whitespace-nowrap">
+          <motion.span style={{ x: x2 }} className="block sm:whitespace-nowrap">
             <span className="font-serif font-normal tracking-[-0.02em] text-gold italic">something</span> great.
           </motion.span>
         </h2>
