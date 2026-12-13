@@ -109,7 +109,7 @@ export default function Contact() {
           <span>
             © 2026 {site.name}
           </span>
-          <span>Built with Next.js, GSAP & Claude</span>
+          <span>Built with Next.js & GSAP</span>
           <button onClick={() => scrollToId("top")} className="text-left transition-colors hover:text-gold sm:text-right">
             Back to top ↑
           </button>
